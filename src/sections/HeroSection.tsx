@@ -29,7 +29,6 @@ export function HeroSection() {
             <div
               key={rowIndex}
               className="stack-row"
-              style={{ '--row': rowIndex } as React.CSSProperties}
             >
               {row.map((item) => (
                 <span key={item}>{item}</span>

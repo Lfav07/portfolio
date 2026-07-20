@@ -324,7 +324,14 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px;
-  transform: translateY(calc(var(1) * -8px));
+}
+
+.stack-row:nth-child(1) {
+  transform: translateY(0px);
+}
+
+.stack-row:nth-child(2) {
+  transform: translateY(-8px);
 }
 
 .stack-row span {
