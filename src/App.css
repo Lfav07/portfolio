@@ -52,7 +52,7 @@
   border-radius: var(--radius);
   background: var(--accent);
   color: var(--bg);
-  font-family: 'DM Serif Display', serif;
+  font-family: 'EB Garamond', serif;
   font-weight: 700;
   font-size: 1rem;
   text-decoration: none;
@@ -186,7 +186,7 @@
 .hero-copy h1 {
   max-width: 780px;
   margin: 14px 0 12px;
-  font-family: 'DM Serif Display', Georgia, serif;
+  font-family: 'EB Garamond', Georgia, serif;
   font-size: clamp(3.6rem, 8vw, 7.6rem);
   font-weight: 700;
   line-height: 0.92;
@@ -393,7 +393,7 @@
 .section-title h2 {
   max-width: 720px;
   margin: 0;
-  font-family: 'DM Serif Display', Georgia, serif;
+  font-family: 'EB Garamond', Georgia, serif;
   font-size: clamp(2rem, 3.6vw, 3.6rem);
   font-weight: 400;
   line-height: 1.08;
@@ -503,7 +503,7 @@
 
 .project-card h3 {
   margin: 0;
-  font-family: 'DM Serif Display', Georgia, serif;
+  font-family: 'EB Garamond', Georgia, serif;
   font-size: 1.4rem;
   font-weight: 700;
   line-height: 1.15;
@@ -581,7 +581,7 @@
 
 .contact-heading {
   margin: 0;
-  font-family: 'DM Serif Display', Georgia, serif;
+  font-family: 'EB Garamond', Georgia, serif;
   font-size: clamp(2.4rem, 5vw, 4rem);
   font-weight: 700;
   line-height: 1.04;
