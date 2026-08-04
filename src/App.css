@@ -32,7 +32,7 @@
   top: 0;
   z-index: 20;
   display: grid;
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: auto 1fr auto auto;
   align-items: center;
   gap: 24px;
   width: min(var(--container), calc(100% - 32px));
@@ -680,13 +680,13 @@
 
 @media (max-width: 880px) {
   .site-header {
-    grid-template-columns: auto auto;
+    grid-template-columns: auto auto auto;
     gap: 12px;
   }
 
   .main-nav {
     grid-column: 1 / -1;
-    order: 3;
+    order: 4;
     width: 100%;
     justify-content: space-between;
     overflow-x: auto;
@@ -696,8 +696,13 @@
     display: none;
   }
 
+  .language-switcher {
+    order: 3;
+  }
+
   .github-link {
     justify-self: end;
+    order: 2;
   }
 
   .hero-section {
@@ -858,5 +863,63 @@
   .contact-actions a {
     width: 100%;
     justify-content: center;
+  }
+}
+
+/* ─── Language Switcher ─── */
+
+.language-switcher {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  animation: fadeUp 0.5s ease both;
+  animation-delay: 0.12s;
+}
+
+.flag-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 28px;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all 200ms ease;
+}
+
+.flag-button:hover {
+  border-color: var(--accent);
+  color: var(--text);
+  background: var(--accent-soft);
+}
+
+.flag-button--active {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.flag-button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 560px) {
+  .language-switcher {
+    gap: 2px;
+  }
+
+  .flag-button {
+    min-width: 28px;
+    height: 26px;
+    padding: 0 6px;
+    font-size: 0.65rem;
   }
 }

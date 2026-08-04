@@ -1,7 +1,8 @@
-import type { SkillGroup as SkillGroupType } from '../data/skills'
-
 type SkillGroupProps = {
-  group: SkillGroupType
+  group: {
+    title: string
+    items: string[]
+  }
 }
 
 export function SkillGroup({ group }: SkillGroupProps) {

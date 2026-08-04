@@ -1,20 +1,19 @@
 import { Icon } from '../components/Icon'
+import { useTranslation } from '../hooks/useTranslation'
 
 const stackRows = [['Java', 'Spring Boot'], ['React', 'TypeScript']]
 
 export function HeroSection() {
+  const { t } = useTranslation()
+
   return (
     <section id="sobre" className="hero-section section-shell">
       <div className="hero-copy">
-        <h1>Olá, eu sou Luis Felipe.</h1>
-        <p className="hero-subtitle">Desenvolvedor Full Stack</p>
-        <p className="hero-description">
-          Desenvolvo APIs escaláveis com Java e Spring Boot e aplicações web
-          modernas com React e TypeScript. Software limpo,
-          confiável e de fácil manutenção.
-        </p>
+        <h1>{t.hero.greeting}</h1>
+        <p className="hero-subtitle">{t.hero.subtitle}</p>
+        <p className="hero-description">{t.hero.description}</p>
         <a className="primary-action" href="#projetos">
-          Ver Projetos
+          {t.hero.cta}
           <Icon name="arrowRight" />
         </a>
       </div>

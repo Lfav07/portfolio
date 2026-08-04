@@ -1,13 +1,17 @@
 import { ProjectCard } from '../components/ProjectCard'
 import { SectionTitle } from '../components/SectionTitle'
-import { projects } from '../data/projects'
+import { useTranslation } from '../hooks/useTranslation'
+import { getProjects } from '../data/projects'
 
 export function ProjectsSection() {
+  const { t, language } = useTranslation()
+  const projects = getProjects(language)
+
   return (
     <section id="projetos" className="section-shell content-section">
       <SectionTitle
-        eyebrow="Projetos"
-        title="Trabalhos selecionados com foco em clareza técnica e entrega."
+        eyebrow={t.projects.eyebrow}
+        title={t.projects.title}
       />
 
       <div className="projects-grid">

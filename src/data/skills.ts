@@ -1,19 +1,33 @@
+import type { Language } from '../locales/types'
+
 export type SkillGroup = {
-  title: string
+  title: {
+    'pt-BR': string
+    'en-US': string
+  }
   items: string[]
 }
 
-export const skillGroups: SkillGroup[] = [
+export const skillGroupsData: SkillGroup[] = [
   {
-    title: 'Linguagens',
+    title: {
+      'pt-BR': 'Linguagens',
+      'en-US': 'Languages',
+    },
     items: ['Java', 'TypeScript', 'JavaScript', 'SQL', 'HTML', 'CSS'],
   },
   {
-    title: 'Backend',
+    title: {
+      'pt-BR': 'Backend',
+      'en-US': 'Backend',
+    },
     items: ['Spring Boot', 'Spring Security', 'REST APIs', 'gRPC', 'JUnit', 'Testcontainers'],
   },
   {
-    title: 'Frontend',
+    title: {
+      'pt-BR': 'Frontend',
+      'en-US': 'Frontend',
+    },
     items: [
       'React',
       'React Router',
@@ -25,15 +39,31 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
   {
-    title: 'Databases',
+    title: {
+      'pt-BR': 'Databases',
+      'en-US': 'Databases',
+    },
     items: ['PostgreSQL', 'Redis'],
   },
   {
-    title: 'DevOps & Cloud',
+    title: {
+      'pt-BR': 'DevOps & Cloud',
+      'en-US': 'DevOps & Cloud',
+    },
     items: ['Docker', 'Git', 'GitHub Actions', 'AWS'],
   },
   {
-    title: 'Mensageria',
+    title: {
+      'pt-BR': 'Mensageria',
+      'en-US': 'Messaging',
+    },
     items: ['Apache Kafka'],
   },
 ]
+
+export function getSkillGroups(language: Language): { title: string; items: string[] }[] {
+  return skillGroupsData.map((group) => ({
+    title: group.title[language],
+    items: group.items,
+  }))
+}

@@ -1,13 +1,17 @@
 import { SectionTitle } from '../components/SectionTitle'
 import { SkillGroup } from '../components/SkillGroup'
-import { skillGroups } from '../data/skills'
+import { useTranslation } from '../hooks/useTranslation'
+import { getSkillGroups } from '../data/skills'
 
 export function SkillsSection() {
+  const { t, language } = useTranslation()
+  const skillGroups = getSkillGroups(language)
+
   return (
     <section id="skills" className="section-shell content-section">
       <SectionTitle
-        eyebrow="Skills"
-        title="Tecnologias que uso para construir produtos web completos."
+        eyebrow={t.skills.eyebrow}
+        title={t.skills.title}
       />
 
       <div className="skills-grid">

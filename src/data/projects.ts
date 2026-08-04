@@ -1,3 +1,5 @@
+import type { Language } from '../locales/types'
+
 export type Project = {
   name: string
   description: string
@@ -8,12 +10,29 @@ export type Project = {
   }[]
 }
 
-export const projects: Project[] = [
+type ProjectData = {
+  name: string
+  description: {
+    'pt-BR': string
+    'en-US': string
+  }
+  stack: string[]
+  links: {
+    label: string
+    href: string
+  }[]
+}
+
+export const projectsData: ProjectData[] = [
   {
     name: 'AgentScaffold',
-    description:
-      'Plataforma full-stack que gera estruturas de projetos para workflows baseados em agentes de IA, combinando backend em Java com uma interface React moderna.',
-    stack: [ 'Java 25', 'Spring', 'React', 'TypeScript'],
+    description: {
+      'pt-BR':
+        'Plataforma full-stack que gera estruturas de projetos para workflows baseados em agentes de IA, combinando backend em Java com uma interface React moderna.',
+      'en-US':
+        'Full-stack platform that generates project structures for AI agent-based workflows, combining a Java backend with a modern React interface.',
+    },
+    stack: ['Java 25', 'Spring', 'React', 'TypeScript'],
     links: [
       { label: 'Vercel', href: 'https://agent-scaffold.vercel.app/' },
       { label: 'GitHub', href: 'https://github.com/Lfav07/AgentScaffold' },
@@ -21,16 +40,33 @@ export const projects: Project[] = [
   },
   {
     name: 'Amerbank',
-    description:
-      'Sistema bancário baseado em microsserviços que simula operações financeiras reais, com foco em escalabilidade, segurança e comunicação entre serviços.',
+    description: {
+      'pt-BR':
+        'Sistema bancário baseado em microsserviços que simula operações financeiras reais, com foco em escalabilidade, segurança e comunicação entre serviços.',
+      'en-US':
+        'Microservices-based banking system that simulates real financial operations, focusing on scalability, security, and inter-service communication.',
+    },
     stack: ['Java 21', 'Spring', 'PostgreSQL', 'Kafka', 'Redis', 'Microservices'],
     links: [{ label: 'GitHub', href: 'https://github.com/Lfav07/amerbank-micro' }],
   },
   {
     name: 'Sprizza',
-    description:
-      'Plataforma de pedidos de pizza, desenvolvido com foco em Clean Architecture, boas práticas de engenharia de software e APIs REST bem estruturadas.',
+    description: {
+      'pt-BR':
+        'Plataforma de pedidos de pizza, desenvolvido com foco em Clean Architecture, boas práticas de engenharia de software e APIs REST bem estruturadas.',
+      'en-US':
+        'Pizza ordering platform, developed with a focus on Clean Architecture, software engineering best practices, and well-structured REST APIs.',
+    },
     stack: ['Java 25', 'Spring', 'PostgreSQL', 'Clean Architecture', 'Modular Monolith'],
     links: [{ label: 'GitHub', href: 'https://github.com/Lfav07/sprizza' }],
   },
 ]
+
+export function getProjects(language: Language): { name: string; description: string; stack: string[]; links: { label: string; href: string }[] }[] {
+  return projectsData.map((project) => ({
+    name: project.name,
+    description: project.description[language],
+    stack: project.stack,
+    links: project.links,
+  }))
+}

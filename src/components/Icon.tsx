@@ -1,4 +1,4 @@
-type IconName = 'arrowRight' | 'external' | 'github' | 'linkedin' | 'mail'
+type IconName = 'arrowRight' | 'external' | 'github' | 'linkedin' | 'mail' | 'flag-br' | 'flag-us'
 
 type IconProps = {
   name: IconName
@@ -47,6 +47,25 @@ export function Icon({ name, className = '' }: IconProps) {
         <>
           <path d="M4 4h16v16H4z" />
           <path d="m22 6-10 7L2 6" />
+        </>
+      )}
+      {name === 'flag-br' && (
+        <>
+          <rect x="2" y="4" width="20" height="16" rx="2" fill="#009c3b" />
+          <path d="M12 6l-6 6 6 6 6-6-6-6z" fill="#ffdf00" />
+          <circle cx="12" cy="12" r="3" fill="#002776" />
+        </>
+      )}
+      {name === 'flag-us' && (
+        <>
+          <rect x="2" y="4" width="20" height="16" rx="2" fill="#B22234" />
+          <rect x="2" y="4" width="20" height="1.23" fill="white" />
+          <rect x="2" y="6.46" width="20" height="1.23" fill="white" />
+          <rect x="2" y="8.92" width="20" height="1.23" fill="white" />
+          <rect x="2" y="11.38" width="20" height="1.23" fill="white" />
+          <rect x="2" y="13.84" width="20" height="1.23" fill="white" />
+          <rect x="2" y="16.3" width="20" height="1.23" fill="white" />
+          <rect x="2" y="4" width="10" height="8.46" fill="#3C3B6E" />
         </>
       )}
     </svg>

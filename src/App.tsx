@@ -5,8 +5,11 @@ import { HeroSection } from './sections/HeroSection'
 import { ProjectsSection } from './sections/ProjectsSection'
 import { SkillsSection } from './sections/SkillsSection'
 import { links } from './data/links'
+import { useTranslation } from './hooks/useTranslation'
 
 function App() {
+  const { t } = useTranslation()
+
   return (
     <>
       <Header />
@@ -18,7 +21,7 @@ function App() {
       </main>
       <footer className="site-footer">
         <div className="section-shell footer-inner">
-          <span>&copy; {new Date().getFullYear()} Luis Felipe.</span>
+          <span>&copy; {new Date().getFullYear()} {t.footer.copyright}</span>
           <a href={links.github} aria-label="GitHub">
             GitHub
           </a>

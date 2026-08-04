@@ -1,17 +1,21 @@
 import { links } from '../data/links'
+import { useTranslation } from '../hooks/useTranslation'
 import { Icon } from './Icon'
-
-const navItems = [
-  { label: 'Sobre', href: '#sobre' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Projetos', href: '#projetos' },
-  { label: 'Contato', href: '#contato' },
-]
+import { LanguageSwitcher } from './LanguageSwitcher'
 
 export function Header() {
+  const { t } = useTranslation()
+
+  const navItems = [
+    { label: t.header.nav.sobre, href: '#sobre' },
+    { label: t.header.nav.skills, href: '#skills' },
+    { label: t.header.nav.projetos, href: '#projetos' },
+    { label: t.header.nav.contato, href: '#contato' },
+  ]
+
   return (
     <header className="site-header">
-      <a className="brand" href="#sobre" aria-label="Ir para o início">
+      <a className="brand" href="#sobre" aria-label={t.header.brandLabel}>
         LF
       </a>
 
@@ -22,6 +26,8 @@ export function Header() {
           </a>
         ))}
       </nav>
+
+      <LanguageSwitcher />
 
       <a className="github-link" href={links.github} aria-label="GitHub">
         <Icon name="github" />
