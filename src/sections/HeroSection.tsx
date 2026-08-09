@@ -1,7 +1,7 @@
 import { Icon } from '../components/Icon'
 import { useTranslation } from '../hooks/useTranslation'
 
-const stackRows = [['Java', 'Spring Boot'], ['React', 'TypeScript']]
+const stackRows = [['Java', 'Spring Boot'], ['TypeScript', 'React'], ['JavaScript', 'Node.js']]
 
 export function HeroSection() {
   const { t } = useTranslation()

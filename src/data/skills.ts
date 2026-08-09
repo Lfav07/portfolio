@@ -21,7 +21,7 @@ export const skillGroupsData: SkillGroup[] = [
       'pt-BR': 'Backend',
       'en-US': 'Backend',
     },
-    items: ['Spring Boot', 'Spring Security', 'REST APIs', 'gRPC', 'JUnit', 'Testcontainers'],
+    items: ['Spring Boot', 'Spring Security', 'Node.js', 'REST APIs', 'gRPC', 'JUnit', 'Testcontainers'],
   },
   {
     title: {
@@ -43,7 +43,7 @@ export const skillGroupsData: SkillGroup[] = [
       'pt-BR': 'Databases',
       'en-US': 'Databases',
     },
-    items: ['PostgreSQL', 'Redis'],
+    items: ['PostgreSQL', 'MySQL', 'MongoDB', 'Redis'],
   },
   {
     title: {
