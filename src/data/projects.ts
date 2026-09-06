@@ -1,72 +1,112 @@
-import type { Language } from '../locales/types'
+import type { Language } from "../locales/types";
 
 export type Project = {
-  name: string
-  description: string
-  stack: string[]
+  name: string;
+  description: string;
+  stack: string[];
   links: {
-    label: string
-    href: string
-  }[]
-}
+    label: string;
+    href: string;
+  }[];
+};
 
 type ProjectData = {
-  name: string
+  name: string;
   description: {
-    'pt-BR': string
-    'en-US': string
-  }
-  stack: string[]
+    "pt-BR": string;
+    "en-US": string;
+  };
+  stack: string[];
   links: {
-    label: string
-    href: string
-  }[]
-}
+    label: string;
+    href: string;
+  }[];
+};
 
 export const projectsData: ProjectData[] = [
   {
-    name: 'AgentScaffold',
+    name: "AgentScaffold",
     description: {
-      'pt-BR':
-        'Plataforma full-stack que gera estruturas de projetos para workflows baseados em agentes de IA, combinando backend em Java com uma interface React moderna.',
-      'en-US':
-        'Full-stack platform that generates project structures for AI agent-based workflows, combining a Java backend with a modern React interface.',
+      "pt-BR":
+        "Plataforma full-stack que gera estruturas de projetos para workflows baseados em agentes de IA, combinando backend em Java com uma interface React moderna.",
+      "en-US":
+        "Full-stack platform that generates project structures for AI agent-based workflows, combining a Java backend with a modern React interface.",
     },
-    stack: ['Java 25', 'Spring', 'React', 'TypeScript'],
+    stack: ["Java 25", "Spring", "React", "TypeScript"],
     links: [
-      { label: 'Vercel', href: 'https://agent-scaffold.vercel.app/' },
-      { label: 'GitHub', href: 'https://github.com/Lfav07/AgentScaffold' },
+      { label: "Vercel", href: "https://agent-scaffold.vercel.app/" },
+      { label: "GitHub", href: "https://github.com/Lfav07/AgentScaffold" },
     ],
   },
   {
-    name: 'Amerbank',
+    name: "Amerbank",
     description: {
-      'pt-BR':
-        'Sistema bancário baseado em microsserviços que simula operações financeiras reais, com foco em escalabilidade, segurança e comunicação entre serviços.',
-      'en-US':
-        'Microservices-based banking system that simulates real financial operations, focusing on scalability, security, and inter-service communication.',
+      "pt-BR":
+        "Sistema bancário baseado em microsserviços que simula operações financeiras reais, com foco em escalabilidade, segurança e comunicação entre serviços.",
+      "en-US":
+        "Microservices-based banking system that simulates real financial operations, focusing on scalability, security, and inter-service communication.",
     },
-    stack: ['Java 21', 'Spring', 'PostgreSQL', 'Kafka', 'Redis', 'Microservices'],
-    links: [{ label: 'GitHub', href: 'https://github.com/Lfav07/amerbank-micro' }],
+    stack: [
+      "Java 21",
+      "Spring",
+      "PostgreSQL",
+      "Kafka",
+      "Redis",
+      "Microservices",
+    ],
+    links: [
+      { label: "GitHub", href: "https://github.com/Lfav07/amerbank-micro" },
+    ],
   },
   {
-    name: 'Sprizza',
+    name: "Sprizza",
     description: {
-      'pt-BR':
-        'Plataforma de pedidos de pizza, desenvolvido com foco em Clean Architecture, boas práticas de engenharia de software e APIs REST bem estruturadas.',
-      'en-US':
-        'Pizza ordering platform, developed with a focus on Clean Architecture, software engineering best practices, and well-structured REST APIs.',
+      "pt-BR":
+        "Plataforma de pedidos de pizza, desenvolvido com foco em Clean Architecture, boas práticas de engenharia de software e APIs REST bem estruturadas.",
+      "en-US":
+        "Pizza ordering platform, developed with a focus on Clean Architecture, software engineering best practices, and well-structured REST APIs.",
     },
-    stack: ['Java 25', 'Spring', 'PostgreSQL', 'Clean Architecture', 'Modular Monolith'],
-    links: [{ label: 'GitHub', href: 'https://github.com/Lfav07/sprizza' }],
+    stack: [
+      "Java 25",
+      "Spring",
+      "PostgreSQL",
+      "Clean Architecture",
+      "Modular Monolith",
+    ],
+    links: [{ label: "GitHub", href: "https://github.com/Lfav07/sprizza" }],
   },
-]
+  {
+    name: "Carnode",
+    description: {
+      "pt-BR":
+        "Plataforma de aluguel de veículos, desenvolvida com foco em Clean Architecture, autenticação via Keycloak, testes automatizados e infraestrutura com Docker Compose.",
+      "en-US":
+        "Car rental platform, developed with a focus on Clean Architecture, Keycloak-based authentication, automated testing, and Docker Compose infrastructure.",
+    },
+    stack: [
+      "Node.js 22",
+      "Express 5",
+      "React 19",
+      "TypeScript",
+      "MongoDB",
+      "Keycloak",
+    ],
+    links: [{ label: "GitHub", href: "https://github.com/Lfav07/carnode" }],
+  },
+];
 
-export function getProjects(language: Language): { name: string; description: string; stack: string[]; links: { label: string; href: string }[] }[] {
+export function getProjects(
+  language: Language,
+): {
+  name: string;
+  description: string;
+  stack: string[];
+  links: { label: string; href: string }[];
+}[] {
   return projectsData.map((project) => ({
     name: project.name,
     description: project.description[language],
     stack: project.stack,
     links: project.links,
-  }))
+  }));
 }
