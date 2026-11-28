@@ -93,11 +93,30 @@ export const projectsData: ProjectData[] = [
     ],
     links: [{ label: "GitHub", href: "https://github.com/Lfav07/carnode" }],
   },
+  {
+    name: "investIQ",
+    description: {
+      "pt-BR":
+        "Assistente educacional de investimentos, com IA local, busca em fontes financeiras, simulações e indicadores atualizados, desenvolvido com LangChain, React e Docker Compose.",
+      "en-US":
+        "Educational investment assistant featuring local AI, financial source retrieval, simulations, and up-to-date indicators, built with LangChain, React, and Docker Compose.",
+    },
+    stack: [
+      "Python 3.13",
+      "FastAPI",
+      "LangChain",
+      "LangGraph",
+      "Ollama",
+      "React 19",
+      "TypeScript",
+      "PostgreSQL",
+      "pgvector"
+    ],
+     links: [{ label: "GitHub", href: "https://github.com/Lfav07/investIQ" }],
+  },
 ];
 
-export function getProjects(
-  language: Language,
-): {
+export function getProjects(language: Language): {
   name: string;
   description: string;
   stack: string[];

@@ -14,14 +14,14 @@ export const skillGroupsData: SkillGroup[] = [
       'pt-BR': 'Linguagens',
       'en-US': 'Languages',
     },
-    items: ['Java', 'TypeScript', 'JavaScript', 'SQL', 'HTML', 'CSS'],
+    items: ['Java', 'TypeScript', 'JavaScript', 'Python', 'SQL', 'HTML', 'CSS'],
   },
   {
     title: {
       'pt-BR': 'Backend',
       'en-US': 'Backend',
     },
-    items: ['Spring Boot', 'Spring Security', 'Node.js', 'REST APIs', 'gRPC', 'JUnit', 'Testcontainers'],
+    items: ['Spring Boot', 'Spring Security', 'Node.js', 'FastAPI', 'REST APIs', 'gRPC', 'JUnit', 'Testcontainers'],
   },
   {
     title: {
@@ -50,14 +50,14 @@ export const skillGroupsData: SkillGroup[] = [
       'pt-BR': 'DevOps & Cloud',
       'en-US': 'DevOps & Cloud',
     },
-    items: ['Docker', 'Git', 'GitHub Actions', 'AWS'],
+    items: ['Docker', 'Git', 'GitHub Actions', 'AWS', 'Apache Kafka'],
   },
   {
     title: {
-      'pt-BR': 'Mensageria',
-      'en-US': 'Messaging',
+      'pt-BR': 'Inteligência Artificial',
+      'en-US': 'Artificial Intelligence',
     },
-    items: ['Apache Kafka'],
+    items: ['LangChain', 'LangGraph', 'Ollama', 'RAG', 'pgvector'],
   },
 ]
 
